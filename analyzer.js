@@ -89,3 +89,16 @@ function analyzeMarket(values) {
 }
 
 window.analyzeMarket=analyzeMarket;
+window.testTradingBot = function() {
+  const prices = [];
+
+  for (let i = 0; i < 250; i++) {
+    prices.push(100 + i * 0.5);
+  }
+
+  const result = analyzeMarket(prices);
+
+  console.log("MY TRADING TESZT:", result);
+
+  return result;
+};
