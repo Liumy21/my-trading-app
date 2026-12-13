@@ -59,7 +59,10 @@ footer{text-align:center;color:#777085;font-size:11px;margin:25px 0}
 
 <div class="card">
  <h3>🤖 KERESKEDÉSI ASSZISZTENS</h3>
- <div class="signal" id="signal">WAIT – VÁRAKOZÁS</div>
+ <div class="signal" id="signal">WAIT – ADATRA VÁR</div>
+<div class="small" id="signalStrength">Erősség: --</div>
+<div class="small" id="signalDirection">Irány: --</div>
+<div class="small" id="signalDetails">Elemzés még nem történt.</div>
  <p class="small">A valódi piaci jelzésekhez először árfolyam-adatforrást kell csatlakoztatnunk.</p>
 </div>
 
@@ -131,5 +134,20 @@ drawChart();
 window.addEventListener("resize",drawChart);
 </script>
 <script src="analyzer.js"></script>
+<script>
+function showAnalysis(result) {
+  document.getElementById("signal").textContent =
+    result.signal + " – " + result.strength;
+
+  document.getElementById("signalStrength").textContent =
+    "Erősség: " + result.score + "/100";
+
+  document.getElementById("signalDirection").textContent =
+    "Irány: " + (result.direction || "--");
+
+  document.getElementById("signalDetails").textContent =
+    result.message;
+}
+</script>
 </body>
 </html>
