@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1c">
+<title>My Trading App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d1c;color:#f5f1ff;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{font-size:23px;margin:0;color:#c5a5ff}
+.small{color:#9991aa;font-size:12px}
+.card{background:#1b1729;border:1px solid #302642;border-radius:16px;padding:17px;margin-bottom:15px}
+.tabs{display:flex;gap:8px;margin:15px 0}
+button{background:#292239;color:#cfc5df;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
+button.active{background:#a879ff;color:#160d25}
+.price{font-size:29px;font-weight:bold;margin:10px 0}
+.signal{font-size:22px;font-weight:bold;color:#f3c96b}
+canvas{width:100%;height:220px;display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#241e34;border-radius:12px;padding:13px}
+.stat strong{display:block;font-size:18px;margin-top:7px}
+h3{margin:0 0 12px;font-size:15px}
+footer{text-align:center;color:#777085;font-size:11px;margin:25px 0}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>✦ MY TRADING</h1>
+  <div class="small">PERSONAL TRADING ASSISTANT</div>
+ </div>
+ <div>🟣 <span class="small">BETA</span></div>
+</header>
+
+<div class="card">
+ <div class="small">VÁLASSZ PIACOT</div>
+ <div class="tabs">
+  <button class="active" onclick="market('NASDAQ 100',this)">NASDAQ 100</button>
+  <button onclick="market('S&P 500',this)">S&P 500</button>
+ </div>
+ <div class="small" id="marketName">NASDAQ 100</div>
+ <div class="price" id="price">--</div>
+ <div class="small">Élő árfolyam még nincs csatlakoztatva</div>
+</div>
+
+<div class="card">
+ <h3>ÁRFOLYAMGRAFIKON</h3>
+ <div class="tabs">
+  <button class="active" onclick="timeframe('5 perc',this)">5M</button>
+  <button onclick="timeframe('1 óra',this)">1H</button>
+  <button onclick="timeframe('1 nap',this)">1D</button>
+ </div>
+ <canvas id="chart"></canvas>
+ <div class="small" id="chartLabel">Bemutató grafikon – nem valós árfolyam</div>
+</div>
+
+<div class="card">
+ <h3>🤖 KERESKEDÉSI ASSZISZTENS</h3>
+ <div class="signal" id="signal">WAIT – VÁRAKOZÁS</div>
+ <p class="small">A valódi piaci jelzésekhez először árfolyam-adatforrást kell csatlakoztatnunk.</p>
+</div>
+
+<div class="stats">
+ <div class="stat"><span class="small">EMA 20</span><strong>--</strong></div>
+ <div class="stat"><span class="small">EMA 50</span><strong>--</strong></div>
+ <div class="stat"><span class="small">RSI</span><strong>--</strong></div>
+ <div class="stat"><span class="small">MACD</span><strong>--</strong></div>
+</div>
+
+<div class="card" style="margin-top:15px">
+ <h3>🎯 KOCKÁZATKEZELÉS</h3>
+ <div class="stats">
+  <div class="stat"><span class="small">STOP LOSS</span><strong>--</strong></div>
+  <div class="stat"><span class="small">TAKE PROFIT</span><strong>--</strong></div>
+ </div>
+ <p class="small">Ezeket a szinteket a valódi adatok és a stratégia alapján számoljuk majd.</p>
+</div>
+
+<footer>MY TRADING APP · Saját fejlesztés · 2026</footer>
+
+<script>
+let currentMarket="NASDAQ 100";
+let currentTime="5 perc";
+
+function market(name,btn){
+ currentMarket=name;
+ document.getElementById("marketName").textContent=name;
+ document.querySelectorAll(".card .tabs:first-of-type button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ drawChart();
+}
+function timeframe(name,btn){
+ currentTime=name;
+ btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ drawChart();
+}
+function drawChart(){
+ const canvas=document.getElementById("chart");
+ const ctx=canvas.getContext("2d");
+ const w=canvas.width=canvas.clientWidth*2;
+ const h=canvas.height=440;
+ ctx.clearRect(0,0,w,h);
+ let values=[],v=220;
+ for(let i=0;i<48;i++){
+  v+=(Math.random()-.48)*20;
+  values.push(v);
+ }
+ ctx.strokeStyle="#a879ff";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ values.forEach((v,i)=>{
+  let x=i*(w/(values.length-1));
+  let y=h-v;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ });
+ ctx.stroke();
+ ctx.fillStyle="#a879ff";
+ values.forEach((v,i)=>{
+  ctx.beginPath();
+  ctx.arc(i*(w/(values.length-1)),h-v,3,0,Math.PI*2);
+  ctx.fill();
+ });
+ document.getElementById("chartLabel").textContent=
+ "Bemutató grafikon · "+currentMarket+" · "+currentTime+" · Nem valós árfolyam";
+}
+drawChart();
+window.addEventListener("resize",drawChart);
+</script>
+</body>
+</html>
