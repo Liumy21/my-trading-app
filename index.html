@@ -63,6 +63,7 @@ footer{text-align:center;color:#777085;font-size:11px;margin:25px 0}
 <div class="small" id="signalStrength">Erősség: --</div>
 <div class="small" id="signalDirection">Irány: --</div>
 <div class="small" id="signalDetails">Elemzés még nem történt.</div>
+ <button onclick="runBotTest()">🤖 BOT TESZT</button>
  <p class="small">A valódi piaci jelzésekhez először árfolyam-adatforrást kell csatlakoztatnunk.</p>
 </div>
 
@@ -147,6 +148,14 @@ function showAnalysis(result) {
 
   document.getElementById("signalDetails").textContent =
     result.message;
+}function runBotTest() {
+  const result = window.testTradingBot();
+
+  if (result) {
+    showAnalysis(result);
+    document.getElementById("signalDetails").textContent =
+      "Sikeres teszt! Mesterséges árfolyamadatokkal.";
+  }
 }
 </script>
 </body>
